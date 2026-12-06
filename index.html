@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#171c17">
+  <meta name="description" content="在手机上按住简谱音位吹唢呐，跟着亮格学一段旋律。">
+  <title>手机唢呐｜琴房</title>
+  <link rel="stylesheet" href="suona.css">
+  <script src="suona.js" defer></script>
+</head>
+<body>
+  <main class="app">
+    <header class="masthead">
+      <div class="wordmark"><span class="seal" aria-hidden="true">呐</span><h1>手机唢呐</h1></div>
+      <button class="control" id="stop-all" type="button">止音</button>
+    </header>
+    <section class="hero" aria-labelledby="current-tone">
+      <div><h2 id="current-tone">亮音唢呐</h2><p>按住简谱音位，松手收音。</p></div>
+      <button class="gold" id="quick-practice" type="button">跟吹《小星星》</button>
+    </section>
+    <nav class="tools" aria-label="唢呐工具">
+      <button class="control" data-panel="tones" type="button">音色库</button>
+      <button class="control" id="metro-open" data-panel="metronome" type="button">节拍器</button>
+      <button class="control" data-panel="settings" type="button">设置</button>
+      <button class="control" data-panel="songs" type="button">曲库</button>
+    </nav>
+    <section class="practice" id="practice" aria-label="跟吹练习" hidden>
+      <div><strong id="practice-title"></strong><p id="practice-step" role="status"></p></div>
+      <button class="control" id="practice-again" type="button" hidden>再吹一次</button>
+      <button class="control" id="practice-exit" type="button">退出</button>
+    </section>
+    <section class="instrument" id="instrument" aria-label="唢呐简谱音位">
+      <header class="readout">
+        <span id="key-readout">1 = D</span>
+        <output id="playing-note">音位 1 · D4</output>
+        <button class="control audio-start" id="audio-start" type="button">开启声音</button>
+      </header>
+      <div class="board">
+        <div class="horn" aria-hidden="true">
+          <div class="reed-shape"></div><div class="lip-plate"></div>
+          <div class="wood"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="ferrule"></div><div class="bell"></div><div class="bell-rim"></div>
+        </div>
+        <div class="notes" id="notes" role="group" aria-label="按住音位吹奏"></div>
+      </div>
+      <button class="blow" id="blow" type="button" data-blow>按住吹奏</button>
+      <p class="help">按住吹奏键时，可用另一根手指换音。</p>
+      <p class="audio-status" id="audio-status" role="status"></p>
+    </section>
+    <footer>唢呐音色由浏览器合成，无需麦克风。</footer>
+  </main>
+  <dialog id="tones" aria-labelledby="tone-heading">
+    <header><h2 id="tone-heading">音色库</h2><form method="dialog"><button class="control">关闭</button></form></header>
+    <p>先试听，再选一种音色吹奏。</p>
+    <div class="library" id="tone-list"></div>
+  </dialog>
+  <dialog id="metronome" aria-labelledby="metro-heading">
+    <header><h2 id="metro-heading">节拍器</h2><form method="dialog"><button class="control">关闭</button></form></header>
+    <p>可以从每分钟 60 拍开始。第一拍会更响。</p>
+    <div class="tempo">
+      <button class="control" id="tempo-down" type="button" aria-label="慢一拍">−</button>
+      <div><output id="tempo-value" for="tempo-range">60</output> 拍 / 分钟</div>
+      <button class="control" id="tempo-up" type="button" aria-label="快一拍">+</button>
+    </div>
+    <input id="tempo-range" type="range" aria-label="每分钟拍数" min="40" max="208" value="60">
+    <label class="setting">每小节拍数<select id="meter"><option value="2">2 拍</option><option value="3">3 拍</option><option value="4">4 拍</option><option value="6">6 拍</option></select></label>
+    <div class="beats" id="beats" aria-hidden="true"></div>
+    <button class="gold full" id="metro-toggle" type="button" aria-pressed="false">开始节拍</button>
+  </dialog>
+  <dialog id="settings" aria-labelledby="settings-heading">
+    <header><h2 id="settings-heading">演奏设置</h2><form method="dialog"><button class="control">关闭</button></form></header>
+    <label class="setting">调号<select id="key"><option value="60">1 = C</option><option value="62">1 = D</option><option value="65">1 = F</option><option value="67">1 = G</option></select></label>
+    <label class="setting">音区<select id="register"><option value="-12">低八度</option><option value="0">中音区</option><option value="12">高八度</option></select></label>
+    <label class="setting">音量<input id="volume" type="range" min="0" max="100" value="70"></label>
+    <label class="setting">吹奏力度<input id="strength" type="range" min="25" max="100" value="62"></label>
+    <label class="setting">轻颤音<input id="vibrato" type="checkbox" checked></label>
+  </dialog>
+  <dialog id="songs" aria-labelledby="songs-heading">
+    <header><h2 id="songs-heading">曲库</h2><form method="dialog"><button class="control">关闭</button></form></header>
+    <p>先听旋律，或跟着亮起的音位慢慢吹。</p>
+    <div class="library" id="song-list"></div>
+  </dialog>
+</body>
+</html>
